@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; connect-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OS Pulse Avatar · オフラインビューア</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#38282b;background:#f6f1ec;font:14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;--red:#b73843}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:18px 12px}
+main{width:min(100%,420px);min-width:0}
+article{overflow:hidden;border-radius:22px;background:#fffdfa;box-shadow:0 10px 32px #51333210,0 0 0 1px #4c282415}
+header,nav,section,aside,figure span,button,label{display:flex;align-items:center}
+header{gap:9px;padding:18px 19px}
+h1{margin:0;font-size:18px;letter-spacing:-.7px}
+#mode{margin-left:auto;padding:5px 9px;color:#95451e;background:#fff1d9;border-radius:7px;font-weight:650;font-size:12px}
+#mode[data-kind=live]{color:#146456;background:#d8f6eb}
+#mode[data-kind=file]{color:#4c5c86;background:#e8eefe}
+figure{position:relative;margin:0;aspect-ratio:1.29;background:linear-gradient(135deg,#ffead3,#f8cbc2 70%,#f7bcad);overflow:hidden}
+canvas,.art{position:absolute;inset:0;width:100%;height:100%}
+figure span{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#2e1f24e8;gap:8px;color:white;font-weight:620;white-space:nowrap;padding:7px 15px;border-radius:28px;border:1px solid #fff4;font-size:13px}
+figure span:before{content:"";width:7px;height:7px;border-radius:50%;background:#92e4c0}
+.stale canvas{filter:grayscale(80%);opacity:.5}
+.stale figure span:before{background:#f7c285}
+figcaption{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;padding:20px;text-align:center;color:#5b3635}
+figcaption strong{font-size:17px}
+figcaption p{max-width:21em;margin:9px 0 0;font-size:13px;line-height:1.65;white-space:pre-line;text-wrap:balance}
+figcaption code{margin-top:14px;padding:5px 9px;border-radius:7px;background:#fffaf0bd;font-size:12px}
+figcaption code:empty{display:none}
+section{align-items:stretch;padding:17px 19px;gap:15px}
+section div{flex:1;min-width:0;color:#876766;font-size:12px;font-weight:550}
+b{font-variant-numeric:tabular-nums;display:block;font-size:clamp(18px,5vw,23px);color:#38282b;letter-spacing:-.6px;margin:4px 0 9px}
+small{font-size:11px;letter-spacing:0;margin-left:3px}
+i,em{display:block;height:5px;border-radius:4px;background:#f2e7df}
+em{background:#d34a52;width:0;transition:width .45s}
+section div:nth-child(2) em{background:#a977b8}
+section div:nth-child(3) em{background:#e3a148}
+aside{margin:0 19px;padding:14px 0;color:#725b59;border-top:1px solid #efe7df;font-size:12px;gap:8px;flex-wrap:wrap;justify-content:space-between}
+time{font-variant-numeric:tabular-nums}
+nav{padding:0 18px 17px;gap:9px}
+button,label{gap:6px;justify-content:center;padding:10px 12px;border:1px solid #eadbd4;background:#fffdfa;color:#765c58;font-family:inherit;font-size:13px;font-weight:600;border-radius:11px;cursor:pointer}
+button[aria-pressed=true]{background:#f8e4e0;color:var(--red);border-color:transparent}
+button:hover,label:hover{border-color:var(--red)}
+label{flex:1}
+input{position:absolute;opacity:0;width:1px}
+label:focus-within{outline:2px solid var(--red)}
+#note{font-size:12px;color:#7d6764;line-height:1.65;text-align:center;margin:14px 3px 0}
+#error{font-size:12px;color:var(--red);margin:0 19px 12px}
+#error:empty,[hidden]{display:none}
+@media(max-width:368px){body{padding:10px 6px}header{padding:14px 12px}h1{font-size:16px}section{gap:10px;padding:15px 13px}nav{padding:0 12px 12px}button,label{padding:9px 6px;font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header><svg width="26" height="24" viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M1 12h5l3-9 5 16 3-10 2 3h4" stroke="#c83f47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>OS Pulse Avatar</h1><div id="mode">準備中</div></header>
+<figure>
+<svg class="art" viewBox="0 0 336 278" aria-hidden="true">
+      <defs>
+        <path id="star" d="M0 -8Q1 -1 6 0Q1 1 0 8Q-1 1 -6 0Q-1 -1 0 -8"/>
+        <path id="petal" d="M0 0Q-12 -7 -4 -18L0 -15L4 -18Q12 -7 0 0"/>
+        <g id="flower">
+          <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/>
+          <use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+        </g>
+      </defs>
+      <circle cx="168" cy="153" r="134" fill="#f4b69d" opacity=".66"/>
+      <circle cx="168" cy="153" r="142" stroke="#fff6e2" stroke-width="1.2" fill="none"/>
+      <g fill="#fff9ea">
+        <use href="#flower" transform="translate(35 72) rotate(25) scale(.65)"/>
+        <use href="#flower" transform="translate(295 192) rotate(-12) scale(.92)"/>
+        <use href="#star" x="60" y="140"/><use href="#star" x="266" y="75"/>
+        <use href="#star" transform="translate(26 162) scale(.6)"/>
+        <use href="#star" transform="translate(292 43) scale(.65)"/>
+      </g>
+      <g fill="#c54f49" opacity=".49">
+        <use href="#petal" transform="translate(41 217) rotate(43) scale(.65)"/>
+        <use href="#petal" transform="translate(301 113) rotate(-48) scale(.5)"/>
+        <use href="#petal" transform="translate(66 45) rotate(-21) scale(.4)"/>
+      </g>
+    </svg>
+    
+<canvas></canvas>
+<span id="mood">ミコを呼んでいます…</span>
+<figcaption hidden role="alert">
+  <strong>ミコを表示できません</strong>
+  <p id="reason"></p>
+  <code id="diagnostic"></code>
+</figcaption>
+</figure>
+<section>
+<div>CPU<b>—</b><i><em></em></i></div>
+<div>メモリ<b>—</b><i><em></em></i></div>
+<div>通信量 / 秒<b>—</b><i><em></em></i></div>
+</section>
+<aside><span id="scope"></span><time></time></aside>
+<p id="error" role="alert"></p>
+<nav>
+<button id="demo" aria-pressed="true">デモ</button>
+<label><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg>計測ファイルを開く<input type="file" id="file" accept=".json,.jsonl,.ndjson,.txt"></label>
+</nav>
+</article>
+<p id="note">計測ファイルはこの画面だけで読み込みます。</p>
+</main>
+<script type="module">/* APP */</script>
+<!-- TERMS -->
+</body>
+</html>

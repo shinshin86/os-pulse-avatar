@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>OS Pulse Avatar</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="panel.css" />
+  <main class="single">
+    <section>
+      <header>
+        <svg width="23" height="22" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+          <path d="M1 12h5l3-9 5 16 3-10 2 3h4" stroke="#c83f47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>OS Pulse Avatar</h1>
+        <nav aria-label="計測モード"><button id="host">実測</button><button id="demo">デモ</button></nav>
+      </header>
+      <div id="stage" class="stage">
+        <canvas></canvas>
+        <small id="source"></small>
+        <div id="state" class="mood">接続中…</div>
+      </div>
+      <article class="metrics">
+        <div>CPU<b>…</b><em><i></i></em></div>
+        <div>メモリ<b>…</b><em><i></i></em></div>
+        <div>通信量 / 秒<b>…</b><em><i></i></em></div>
+      </article>
+      <footer>
+        <span id="scope"></span>
+        <span id="rates"></span>
+      </footer>
+      <p id="status" role="status"></p>
+      <nav class="models" aria-label="アバター">
+        <span id="model">Mesh Avatar</span>
+        <button id="miko">ミコ</button>
+        <label>＋ モデルを開く<input type="file" id="file" /></label>
+      </nav>
+    </section>
+    <a href="dashboard.html">デバイス一覧 <span aria-hidden="true">→</span></a>
+  </main>
+  <script type="module" src="app.js"></script>
+</html>

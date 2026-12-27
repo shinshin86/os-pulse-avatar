@@ -1,0 +1,112 @@
+* { box-sizing: border-box; }
+:root {
+  --red: #b63842;
+  --paper: #fffaf5;
+  --line: #ebded6;
+  color: #38282b;
+  font: 14px -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: #f6f1ec;
+}
+body { margin: 0; }
+button, label, a { -webkit-tap-highlight-color: transparent; }
+button, input { accent-color: var(--red); }
+:focus-visible, label:focus-within { outline: 2px solid var(--red); outline-offset: 2px; }
+.stage {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  height: 256px;
+  background: linear-gradient(140deg, var(--start, #ffe7cb), var(--end, #f6b9ac));
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 336 / 278;
+  left: 50%;
+  transform: translateX(-50%);
+  background: url(stage.svg) center / contain no-repeat,
+    radial-gradient(circle at 50% 55%, var(--ring, #f4b69da8) 61.2%, transparent 61.6%);
+}
+canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.mood {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #fff4;
+  border-radius: 24px;
+  background: #2e1f24e8;
+  padding: 7px 14px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mood::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lamp, #89e6c4); }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  padding: 17px 18px 19px;
+  gap: 14px;
+  color: #795e5c;
+  font-weight: 550;
+  font-size: 12px;
+}
+.metrics b { display: block; color: #38282b; margin: 5px 0 9px; font-size: 19px; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.metrics b small { font-size: 11px; color: inherit; margin-left: 3px; }
+.metrics i, .metrics em { display: block; border-radius: 4px; height: 5px; background: #efe4dc; overflow: hidden; }
+.metrics i { width: 0; background: #d34a52; transition: width .4s; }
+.metrics div:nth-child(2) i { background: #a977b8; }
+.metrics div:nth-child(3) i { background: #dc9742; }
+
+/* The single-device view keeps its controls inside the panel. */
+.single { width: min(100% - 24px, 480px); margin: clamp(16px, 5vh, 50px) auto; }
+.single > section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 10px 32px #5133320d;
+}
+section > header, nav, section > footer { display: flex; align-items: center; gap: 8px; }
+section > header { padding: 14px 18px; }
+section > header h1 { margin: 0; font-size: 18px; letter-spacing: -.6px; }
+header nav { margin-left: auto; padding: 3px; border-radius: 10px; background: #f1e8e2; gap: 2px; }
+nav button, nav label {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #765c58;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+nav button:hover, nav label:hover { background: #f8ded9; color: var(--red); }
+header button[aria-pressed=true] { color: var(--red); background: white; box-shadow: 0 1px 3px #68352b24; }
+#stage { height: auto; aspect-ratio: 1.28; }
+#source { position: absolute; top: 13px; left: 13px; font-weight: 650; padding: 5px 9px; border-radius: 8px; color: #754929; background: #fff4dc; }
+#source[data-mode=live] { color: #11604e; background: #e2faf0; }
+#source:empty, #status:empty, #rates:empty { display: none; }
+article.metrics b { font-size: clamp(15px, 4.5vw, 22px); }
+section > footer { font-size: 12px; color: #755b59; margin: 0 18px; border-top: 1px solid var(--line); padding: 13px 0; justify-content: space-between; flex-wrap: wrap; }
+#status { color: var(--red); font-size: 13px; margin: 0 18px 12px; }
+.models { padding: 0 18px 17px; flex-wrap: wrap; }
+#model { margin-right: auto; color: #755b59; font-size: 13px; overflow-wrap: anywhere; }
+.models label, .models button { border: 1px solid var(--line); padding: 9px 12px; }
+.models button[aria-pressed=true] { background: #f8e4e0; border-color: transparent; color: var(--red); }
+.models input { position: absolute; opacity: 0; width: 1px; }
+main > a { display: block; width: fit-content; margin: 16px auto; color: var(--red); font-weight: 600; text-underline-offset: 4px; }
+@media (max-width: 400px) {
+  section > header { padding: 12px; gap: 6px; }
+  section > header h1 { font-size: 16px; }
+  nav button, .models button, .models label { padding: 7px 9px; font-size: 12px; }
+  .models, .metrics { padding-inline: 12px; gap: 8px; }
+  section > footer { margin-inline: 12px; }
+}

@@ -1,0 +1,44 @@
+name: Build and check packages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            go: '1.23.x'
+          - os: macos-15
+            go: stable
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+      - name: Check dependencies and test
+        run: |
+          test -z "$(git ls-files -- vendor)"
+          go mod tidy -diff
+          go mod verify
+          go test ./...
+          go vet ./...
+      - name: Build command-line ZIPs
+        run: bash scripts/package.sh
+      - name: Test and build the menu bar app
+        if: runner.os == 'macOS'
+        run: |
+          go test -tags menubar ./...
+          bash macos/build.sh
+      - name: Verify packaged licenses against the compiled binaries
+        run: python3 scripts/check-packages.py

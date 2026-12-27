@@ -1,0 +1,9 @@
+/build/
+/vendor/
+/os-pulse-avatar
+/os-pulse-avatar.exe
+.DS_Store
+.env
+.env.*
+*.local
+sample.jsonl
