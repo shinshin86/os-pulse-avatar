@@ -42,6 +42,8 @@ GoやNode.jsは不要です。[GitHub Releases](https://github.com/shinshin86/os
 
 ダウンロードしたZIPを確認するには、ファイルのSHA-256ハッシュを同じリリースの `SHA256SUMS` にある値と照合します。該当するZIPがない場合は、[Goでインストール](#goでインストールする)するか、[ソースから起動](#ソースから起動する)してください。
 
+**Macをお使いの方へ**　Mac用の配布版はAppleの公証を受けていません。初回起動時にmacOSが警告を表示し、起動をブロックすることがあります。警告が出た場合は[Appleの案内](https://support.apple.com/ja-jp/102445)をご確認ください。
+
 展開したフォルダでターミナルを開き、OSに合うコマンドを実行します。
 
 **macOS・Linux**
@@ -105,7 +107,9 @@ go run .
 
 パネルを閉じていても、負荷に応じてメニューバーのアイコンが変化します。アイコンをクリックするとミコと実測値が現れます。「設定」でモデルや動きを変更でき、「一覧」で専用ウィンドウが開きます。
 
-Appleシリコン搭載のMac（macOS 13以降）では、[GitHub Releases](https://github.com/shinshin86/os-pulse-avatar/releases) から `os-pulse-avatar-menubar-darwin-arm64.zip` をダウンロードします。展開した `OS Pulse Avatar.app` を「アプリケーション」フォルダに移してから開いてください。配布版はローカル実行用の署名のみで、Appleの公証を受けていないため、macOSが起動をブロックすることがあります。
+Appleシリコン搭載のMac（macOS 13以降）では、[GitHub Releases](https://github.com/shinshin86/os-pulse-avatar/releases) から `os-pulse-avatar-menubar-darwin-arm64.zip` をダウンロードします。展開した `OS Pulse Avatar.app` を「アプリケーション」フォルダに移してから開いてください。
+
+**初回起動時に警告が出ることがあります。** 配布版はローカル実行用の署名のみで、Appleの公証を受けていません。macOSが起動をブロックした場合は[Appleの案内](https://support.apple.com/ja-jp/102445)をご確認ください。
 
 手元でビルドする場合は、Xcode Command Line ToolsとGoを用意し、[リポジトリをクローン](#ソースから起動する)して、`go.mod` があるフォルダで次のコマンドを実行します。
 

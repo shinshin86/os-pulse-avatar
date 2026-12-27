@@ -42,6 +42,8 @@ You don't need Go or Node.js. Download the ZIP for your OS and CPU from [GitHub 
 
 To check the download, compare the ZIP's SHA-256 hash with its entry in `SHA256SUMS` from the same release. If no matching ZIP is available, [install with Go](#install-with-go) or [run from source](#run-from-source).
 
+**Mac users** may see a warning on first launch. Apple has not notarized the Mac builds, so macOS may block them. [Apple's guide to opening apps safely](https://support.apple.com/en-us/102445) explains what each warning means.
+
 Open a terminal in the extracted folder and run the commands for your OS.
 
 **macOS and Linux**
@@ -105,7 +107,9 @@ On the first build, Go downloads missing modules using `go.mod` and verifies the
 
 Click Miko's icon for live readings, **設定** for model and motion settings, or **一覧** for a dedicated dashboard window.
 
-On Apple Silicon with macOS 13 or later, download `os-pulse-avatar-menubar-darwin-arm64.zip` from [GitHub Releases](https://github.com/shinshin86/os-pulse-avatar/releases). Extract it, move `OS Pulse Avatar.app` to Applications and open it there. The app uses an ad hoc signature and is not notarized. macOS may block it.
+On Apple Silicon with macOS 13 or later, download `os-pulse-avatar-menubar-darwin-arm64.zip` from [GitHub Releases](https://github.com/shinshin86/os-pulse-avatar/releases). Extract it, move `OS Pulse Avatar.app` to Applications and open it there.
+
+**macOS may display a warning on first launch.** The app uses an ad hoc signature and is not notarized by Apple. If macOS blocks the app, see [Apple's guide to opening apps safely](https://support.apple.com/en-us/102445).
 
 To build locally, install Go and Xcode Command Line Tools, [clone the repository](#run-from-source) and run these commands in the folder containing `go.mod`.
 
