@@ -25,11 +25,11 @@ for os in "${systems[@]}"; do
       go build -mod=readonly -trimpath -buildvcs=false -o "$folder/$program" .
       bash scripts/notices.sh > "$folder/THIRD_PARTY.txt"
     )
-    cp README.md README.ja.md web/MIKO_ASSET_TERMS.md "$folder/"
+    cp LICENSE README.md README.ja.md web/MIKO_ASSET_TERMS.md "$folder/"
     cp "${docs[@]}" "$folder/docs/"
     (
       cd "$folder"
-      zip -qX - "$program" THIRD_PARTY.txt README.md README.ja.md MIKO_ASSET_TERMS.md \
+      zip -qX - "$program" LICENSE THIRD_PARTY.txt README.md README.ja.md MIKO_ASSET_TERMS.md \
         "${docs[@]}" > "../$name.zip"
     )
     echo "$out/$name.zip"

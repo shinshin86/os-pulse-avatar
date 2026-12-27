@@ -40,7 +40,7 @@ GoやNode.jsは不要です。[GitHub Releases](https://github.com/shinshin86/os
 | Windows | x64 | `os-pulse-avatar-windows-amd64.zip` |
 | Windows | ARM64 | `os-pulse-avatar-windows-arm64.zip` |
 
-該当するZIPがない場合は、[Goでインストール](#goでインストールする)するか、[ソースから起動](#ソースから起動する)してください。
+ダウンロードしたZIPを確認するには、ファイルのSHA-256ハッシュを同じリリースの `SHA256SUMS` にある値と照合します。該当するZIPがない場合は、[Goでインストール](#goでインストールする)するか、[ソースから起動](#ソースから起動する)してください。
 
 展開したフォルダでターミナルを開き、OSに合うコマンドを実行します。
 
@@ -105,14 +105,16 @@ go run .
 
 パネルを閉じていても、負荷に応じてメニューバーのアイコンが変化します。アイコンをクリックするとミコと実測値が現れます。「設定」でモデルや動きを変更でき、「一覧」で専用ウィンドウが開きます。
 
-メニューバー版はmacOS 13以降が対象です。Xcode Command Line ToolsとGoを用意し、[リポジトリをクローン](#ソースから起動する)して、`go.mod` があるフォルダで次のコマンドを実行します。
+Appleシリコン搭載のMac（macOS 13以降）では、[GitHub Releases](https://github.com/shinshin86/os-pulse-avatar/releases) から `os-pulse-avatar-menubar-darwin-arm64.zip` をダウンロードします。展開した `OS Pulse Avatar.app` を「アプリケーション」フォルダに移してから開いてください。配布版はローカル実行用の署名のみで、Appleの公証を受けていないため、macOSが起動をブロックすることがあります。
+
+手元でビルドする場合は、Xcode Command Line ToolsとGoを用意し、[リポジトリをクローン](#ソースから起動する)して、`go.mod` があるフォルダで次のコマンドを実行します。
 
 ```sh
 bash macos/build.sh
 open "build/OS Pulse Avatar.app"
 ```
 
-署名はローカル実行用で、配布用の公証は行っていません。詳しくは[メニューバー版の操作と設定](docs/guide.ja.md#macのメニューバーで使う)をご覧ください。
+詳しくは[メニューバー版の操作と設定](docs/guide.ja.md#macのメニューバーで使う)をご覧ください。
 
 ## 複数の端末を見る
 
@@ -136,6 +138,8 @@ open "build/OS Pulse Avatar.app"
 | アバター形式を追加する、配布用ZIPを作る | [開発とテスト](docs/guide.ja.md#開発とテスト) |
 
 ## 同梱素材と利用条件
+
+OS Pulse Avatar本体のコードは[MITライセンス](LICENSE)で公開しています。ミコの素材と外部ライブラリには、それぞれの利用条件が適用されます。
 
 ミコはAITuber OnAirの公式キャラクターです。© Yuki Shindo (AITuber OnAir)。モデルはアプリの一部として同梱しています。素材単体の再配布はできません。[ミコの利用ガイドライン](https://miko.aituberonair.com/#terms)と、同梱の `MIKO_ASSET_TERMS.md`（ソースでは `web/` 内）をご確認ください。
 

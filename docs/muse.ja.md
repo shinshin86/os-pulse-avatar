@@ -118,7 +118,7 @@ Spaceにビューアを組み込むと、ミコと一緒にCPU使用率、メモ
 
 ### ビューアを組み込む
 
-1. [単体表示用のHTMLを書き出す](#手元のpcで記録を見る)か、`os-pulse-avatar-viewer.zip` を用意します。デモだけなら計測ファイルは不要です。
+1. [単体表示用のHTMLを書き出す](#手元のpcで記録を見る)か、[GitHub Releases](https://github.com/shinshin86/os-pulse-avatar/releases) から `os-pulse-avatar-viewer.zip` をダウンロードします。デモだけなら計測ファイルは不要です。
 2. Museに非公開のSpaceを作成し、ページにビューアを直接組み込むよう依頼します。OS Pulse Avatarのローカル画面はiframeに埋め込めません。
 3. Spaceを開くと、初期状態ではデモが始まります。保存した値を見るには「計測ファイルを開く」で `sample.jsonl` を選びます。ライブ表示を使う場合は、ビューアの起動前に [`window.readPulse()`](#ライブデータの連携) を定義します。
 

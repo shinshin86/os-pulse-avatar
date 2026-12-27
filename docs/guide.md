@@ -150,4 +150,19 @@ python3 scripts/check-packages.py
 
 On Linux, skip `bash macos/build.sh`. For each target, `scripts/notices.sh` collects license texts from the Go module cache into `THIRD_PARTY.txt`.
 
-The check reads the module names and versions from each ZIP's executable and the Mac menu bar app, then verifies that the packages include the corresponding license texts. It also checks the Mesh Avatar and fflate licenses and Miko terms. GitHub Actions runs the same checks.
+The check reads the module names and versions from each ZIP's executable and the Mac menu bar app, then verifies that the packages include the corresponding license texts. It also checks the project's MIT license, the Mesh Avatar and fflate licenses and Miko terms. GitHub Actions runs the same checks.
+
+### Create a release
+
+To preview the downloads, select **Actions → Release → Run workflow** on GitHub. Download the `release-assets` artifact from the run. Manual runs never publish a release.
+
+To publish, push a tag in the form `v1.2.3` for the commit you want to release. Once the Linux and macOS jobs pass, the workflow publishes five command-line ZIPs, the Apple Silicon menu bar app, the static viewer and `SHA256SUMS` to GitHub Releases. Tags with suffixes such as `-rc.1` do not trigger publication.
+
+To prepare the same files locally on an Apple Silicon Mac, complete the build and license checks above. With Node.js and npm installed, run these commands from the project root. The ZIPs and checksums go into `build/release/`.
+
+```sh
+npm install --prefix build/viewer-tools --no-save --ignore-scripts --no-audit --no-fund esbuild@0.28.2
+NODE_PATH=build/viewer-tools/node_modules node scripts/bundle-viewer.cjs
+python3 scripts/package-release.py
+(cd build/release && shasum -a 256 -c SHA256SUMS)
+```

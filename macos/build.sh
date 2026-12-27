@@ -19,7 +19,12 @@ if [[ ! -f "$icon" || macos/MikoIcon.swift -nt "$icon" || macos/tools/main.swift
   iconutil -c icns build/AppIcon.iconset -o "$contents/Resources/AppIcon.icns"
 fi
 cp macos/Info.plist "$contents/"
-cp macos/panel.{html,js,css} web/{avatar.js,mesh.js,mesh-adapter.js,motion.js,miko.mavatar,MIKO_ASSET_TERMS.md,LICENSE-mesh.txt} "$contents/Resources/"
+if [[ -n ${RELEASE_VERSION:-} ]]; then
+  [[ $RELEASE_VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected a version like 1.2.3" >&2; exit 1; }
+  plutil -replace CFBundleShortVersionString -string "$RELEASE_VERSION" "$contents/Info.plist"
+  plutil -replace CFBundleVersion -string "$RELEASE_VERSION" "$contents/Info.plist"
+fi
+cp LICENSE macos/panel.{html,js,css} web/{avatar.js,mesh.js,mesh-adapter.js,motion.js,miko.mavatar,MIKO_ASSET_TERMS.md,LICENSE-mesh.txt} "$contents/Resources/"
 bash scripts/notices.sh -tags menubar > "$contents/Resources/THIRD_PARTY.txt"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"

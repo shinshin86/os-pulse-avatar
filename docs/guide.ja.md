@@ -150,4 +150,19 @@ python3 scripts/check-packages.py
 
 Linuxでは `bash macos/build.sh` を省略してください。各ビルドで `scripts/notices.sh` が対象OSとCPUに合わせてGoのモジュールキャッシュからライセンスを読み取り、`THIRD_PARTY.txt` を作成します。
 
-検査では、各ZIPとMacメニューバー版の実行ファイルから依存ライブラリの名前とバージョンを読み取り、配布物に対応するライセンス本文があるかを確認します。Mesh Avatar、fflate、ミコの利用条件も照合します。GitHub Actionsでも同じ検査を実行します。
+検査では、各ZIPとMacメニューバー版の実行ファイルから依存ライブラリの名前とバージョンを読み取り、配布物に対応するライセンス本文があるかを確認します。本体のMITライセンス、Mesh Avatar、fflate、ミコの利用条件も照合します。GitHub Actionsでも同じ検査を実行します。
+
+### リリースを作成する
+
+公開前に配布物を確認するには、GitHubで **Actions → Release → Run workflow** を選びます。実行結果の `release-assets` から配布物をダウンロードできます。手動実行ではリリースを公開しません。
+
+公開するには、対象のコミットに `v1.2.3` 形式のタグを付けてpushします。LinuxとmacOSの両方で検査に合格すると、コマンドライン版5種類、Appleシリコン向けメニューバー版、ビューア版の計7個のZIPと `SHA256SUMS` がGitHub Releasesに公開されます。`-rc.1` などの接尾辞が付いたタグは対象外です。
+
+Appleシリコン搭載のMacで配布物を作る場合は、上記のビルドとライセンス検査を済ませ、Node.jsとnpmを用意します。プロジェクト直下で次のコマンドを実行すると、`build/release/` にZIPとチェックサムが出力されます。
+
+```sh
+npm install --prefix build/viewer-tools --no-save --ignore-scripts --no-audit --no-fund esbuild@0.28.2
+NODE_PATH=build/viewer-tools/node_modules node scripts/bundle-viewer.cjs
+python3 scripts/package-release.py
+(cd build/release && shasum -a 256 -c SHA256SUMS)
+```

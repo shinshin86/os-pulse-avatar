@@ -19,7 +19,8 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-def check(label, binary, notices, terms):
+def check(label, binary, license_text, notices, terms):
+    require(license_text and license_text == Path("LICENSE").read_bytes(), f"{label}: project license differs")
     require(terms == Path("web/MIKO_ASSET_TERMS.md").read_bytes(), f"{label}: Miko terms differ")
     require(Path("web/LICENSE-mesh.txt").read_bytes() in notices, f"{label}: missing Mesh Avatar license")
     header = Path("web/mesh.js").read_bytes().split(b"*/", 1)[0]
@@ -47,7 +48,7 @@ def check(label, binary, notices, terms):
                     section += f"\n{filename}\n".encode()
                 section += data
                 require(data and section in notices, f"{label}: missing {name} {filename}")
-    print(f"{label}: verified Go, {len(licenses)-1} modules, Mesh Avatar, fflate and Miko terms")
+    print(f"{label}: verified project license, Go, {len(licenses)-1} modules, Mesh Avatar, fflate and Miko terms")
 
 
 targets = [(os_name, arch) for os_name in ("linux", "windows") for arch in ("amd64", "arm64")]
@@ -61,11 +62,13 @@ for system, arch in targets:
     binary = folder / program
     with ZipFile(folder.with_suffix(".zip")) as archive:
         require(archive.read(program) == binary.read_bytes(), f"{name}: binary differs from ZIP")
-        check(name, binary, archive.read("THIRD_PARTY.txt"), archive.read("MIKO_ASSET_TERMS.md"))
+        check(name, binary, archive.read("LICENSE"), archive.read("THIRD_PARTY.txt"),
+              archive.read("MIKO_ASSET_TERMS.md"))
 
 if mac:
     app = Path("build/OS Pulse Avatar.app/Contents")
     resources = app / "Resources"
     check("macOS menu bar", app / "MacOS/os-pulse-avatar",
+          (resources / "LICENSE").read_bytes(),
           (resources / "THIRD_PARTY.txt").read_bytes(),
           (resources / "MIKO_ASSET_TERMS.md").read_bytes())

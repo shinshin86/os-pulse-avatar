@@ -118,7 +118,7 @@ Embed the viewer in a Space to display CPU usage, memory usage and network traff
 
 ### Embed the viewer
 
-1. [Export the standalone HTML](#open-a-snapshot-on-your-computer) or get `os-pulse-avatar-viewer.zip`. The demo needs no sample file.
+1. [Export the standalone HTML](#open-a-snapshot-on-your-computer) or download `os-pulse-avatar-viewer.zip` from [GitHub Releases](https://github.com/shinshin86/os-pulse-avatar/releases). The demo needs no sample file.
 2. Ask Muse to create a private Space and embed the viewer directly in the page. The local OS Pulse Avatar web UI blocks iframe embedding.
 3. The Space opens in demo mode by default. To view a recording, select **計測ファイルを開く** (open sample file) and choose `sample.jsonl`. For live readings, define [`window.readPulse()`](#live-data) before the viewer starts.
 

@@ -5,8 +5,10 @@ package main
 import (
 	"bufio"
 	"encoding/json"
+	"html"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -14,6 +16,19 @@ import (
 
 const addr = "127.0.0.1:8714"
 const localhost = "localhost:8714"
+
+func TestViewerNotices(t *testing.T) {
+	page := string(viewerHTML())
+	for _, name := range []string{"LICENSE", "web/LICENSE-mesh.txt", "web/MIKO_ASSET_TERMS.md"} {
+		notice, err := os.ReadFile(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(notice) == 0 || !strings.Contains(page, html.EscapeString(string(notice))) {
+			t.Errorf("exported HTML does not include %s", name)
+		}
+	}
+}
 
 func TestLocalAccess(t *testing.T) {
 	h := newFleet().ui(":8714")

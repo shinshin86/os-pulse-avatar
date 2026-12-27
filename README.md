@@ -40,7 +40,7 @@ You don't need Go or Node.js. Download the ZIP for your OS and CPU from [GitHub 
 | Windows | x64 | `os-pulse-avatar-windows-amd64.zip` |
 | Windows | ARM64 | `os-pulse-avatar-windows-arm64.zip` |
 
-If no matching ZIP is available, [install with Go](#install-with-go) or [run from source](#run-from-source).
+To check the download, compare the ZIP's SHA-256 hash with its entry in `SHA256SUMS` from the same release. If no matching ZIP is available, [install with Go](#install-with-go) or [run from source](#run-from-source).
 
 Open a terminal in the extracted folder and run the commands for your OS.
 
@@ -103,14 +103,18 @@ On the first build, Go downloads missing modules using `go.mod` and verifies the
 
 ## Mac menu bar
 
-Click Miko's icon for live readings, **設定** for model and motion settings, or **一覧** for a dedicated dashboard window. The menu bar app is a separate build for macOS 13 or later. Install Go and Xcode Command Line Tools, [clone the repository](#run-from-source) and run these commands in the folder containing `go.mod`.
+Click Miko's icon for live readings, **設定** for model and motion settings, or **一覧** for a dedicated dashboard window.
+
+On Apple Silicon with macOS 13 or later, download `os-pulse-avatar-menubar-darwin-arm64.zip` from [GitHub Releases](https://github.com/shinshin86/os-pulse-avatar/releases). Extract it, move `OS Pulse Avatar.app` to Applications and open it there. The app uses an ad hoc signature and is not notarized. macOS may block it.
+
+To build locally, install Go and Xcode Command Line Tools, [clone the repository](#run-from-source) and run these commands in the folder containing `go.mod`.
 
 ```sh
 bash macos/build.sh
 open "build/OS Pulse Avatar.app"
 ```
 
-The build is signed locally and has not been notarized. See [menu bar controls and behavior](docs/guide.md#mac-menu-bar-app).
+See [menu bar controls and behavior](docs/guide.md#mac-menu-bar-app).
 
 ## Multiple machines
 
@@ -134,6 +138,8 @@ The dashboard starts with one card for the local machine. To add devices, create
 | Add an avatar format or build a release | [Development and testing](docs/guide.md#development) |
 
 ## Credits and asset terms
+
+The OS Pulse Avatar code is available under the [MIT License](LICENSE). Miko and third-party components have their own terms.
 
 Miko is the official character of AITuber OnAir. © Yuki Shindo (AITuber OnAir). The model is included as part of the app. Do not redistribute the assets on their own. See the [Japanese character guidelines](https://miko.aituberonair.com/#terms) and the summary in `MIKO_ASSET_TERMS.md` (under `web/` in the source tree).
 

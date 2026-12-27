@@ -13,7 +13,7 @@ const body = template.match(/<body>([\s\S]*?)<script type="module">\/\* APP \*\/
 if (!css || !body) throw new Error("Missing viewer template sections");
 
 const model = fs.readFileSync(path.join(web, "miko.mavatar")).toString("base64");
-const terms = read("LICENSE-mesh.txt") + "\n" + read("MIKO_ASSET_TERMS.md");
+const terms = [read("../LICENSE"), read("LICENSE-mesh.txt"), read("MIKO_ASSET_TERMS.md")].join("\n");
 const result = buildSync({
   stdin: {
     contents: read("viewer.js").replace("__MODEL__", model),
