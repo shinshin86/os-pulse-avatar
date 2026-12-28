@@ -2,6 +2,8 @@
 
 [README](../README.md) · [日本語](muse.ja.md)
 
+To ask Muse to set up a private Space, [copy the one-line request](../README.md#set-up-in-muse). The [setup guide](muse-setup.md) covers installation, live data and how to check the source.
+
 **OS Pulse Avatar shows the CPU and memory usage of a Linux virtual machine alongside an animated avatar.** On Muse, you can watch the load change while your agent builds a project. By default, readings cover the OS as seen from the VM. They cannot show the load on a remote inference server or confirm that a task has finished.
 
 | Goal | Where to start | What you see |

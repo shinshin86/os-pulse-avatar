@@ -8,9 +8,19 @@ Your avatar moves faster during a heavy build or video export and takes a breath
 
 - **On your computer**, see CPU usage, memory usage and network traffic below the avatar. In the Mac menu bar app, the icon changes expression even with the panel closed.
 - **Across multiple machines**, assign a different avatar to each PC or server and see which ones are busy on a single dashboard.
-- **In Meta Muse**, run the app in [your agent's VM](docs/muse.md) to watch CPU and memory usage in real time. You can also [show Miko in a Space](docs/muse.md#show-miko-in-a-muse-space) and connect the viewer to a data source for live updates.
+- **In Meta Muse**, see Miko react to live CPU, memory and network readings in a private Space.
 
-[Quick start](#quick-start) · [Choose a ZIP](#run-a-binary-zip) · [Mac menu bar](#mac-menu-bar) · [Multiple machines](#multiple-machines)
+[Quick start](#quick-start) · [Choose a ZIP](#run-a-binary-zip) · [Mac menu bar](#mac-menu-bar) · [Multiple machines](#multiple-machines) · [Muse](#set-up-in-muse)
+
+## Set up in Muse
+
+Send this one line to [Muse](https://muse.ai/).
+
+> Set up https://github.com/shinshin86/os-pulse-avatar
+
+For a setup request in Muse, follow the [Muse setup guide](docs/muse-setup.md) to install the Linux monitor and connect Miko to live readings in a **private Space**. Open the Space link Muse returns. Look for **実測** (live), a changing timestamp and the measurement source.
+
+The preferred source is the agent's VM. If only Space runtime metrics are available, the Space should say so. See [VM and Space options](docs/muse.md) for details.
 
 ![Mac menu bar panel showing Miko reacting as simulated CPU usage rises from 3% to 88% and drops again](docs/demo.gif)
 

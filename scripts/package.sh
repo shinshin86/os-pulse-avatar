@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 out=build/packages
 mkdir -p "$out"
 systems=(linux windows)
-docs=(docs/demo.gif docs/dashboard.png docs/{muse,guide,sharing}{,.ja}.md)
+docs=(docs/demo.gif docs/dashboard.png docs/{muse,muse-setup,guide,sharing}{,.ja}.md)
 if [[ $(go env GOHOSTOS) == darwin ]]; then systems+=(darwin); fi
 for os in "${systems[@]}"; do
   arches=(amd64 arm64)
