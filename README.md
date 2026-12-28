@@ -18,9 +18,9 @@ Send this one line to [Muse](https://muse.ai/).
 
 > Set up https://github.com/shinshin86/os-pulse-avatar
 
-For a setup request in Muse, follow the [Muse setup guide](docs/muse-setup.md) to install the Linux monitor and connect Miko to live readings in a **private Space**. Open the Space link Muse returns. Look for **実測** (live), a changing timestamp and the measurement source.
+Muse follows the [setup guide](docs/muse-setup.md) to install the Linux monitor and show Miko with live readings in a **private Space**. Open the link Muse sends you. Look for **実測** (live), a changing timestamp and the measurement source. If **更新停止** (updates paused) appears at startup, allow a few seconds for the first reading to arrive.
 
-The preferred source is the agent's VM. If only Space runtime metrics are available, the Space should say so. See [VM and Space options](docs/muse.md) for details.
+If the Space can't read measurements from the agent's virtual machine (VM), it measures its own runtime. The load you see may then differ from the load on the agent's VM. See [VM and Space options](docs/muse.md) for details.
 
 ![Mac menu bar panel showing Miko reacting as simulated CPU usage rises from 3% to 88% and drops again](docs/demo.gif)
 
